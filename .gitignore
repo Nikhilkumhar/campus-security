@@ -1,0 +1,40 @@
+# ---------- Virtual environment ----------
+venv/
+.venv/
+env/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---------- Django ----------
+# Database holds user accounts and password hashes
+backend/db.sqlite3
+*.sqlite3
+*.log
+backend/staticfiles/
+backend/media/
+
+# ---------- Secrets ----------
+.env
+*.env
+.streamlit/secrets.toml
+
+# ---------- ML models (re-create with: python manage.py train_model) ----------
+backend/ml_models/
+*.joblib
+
+# ---------- Datasets ----------
+# Ignore the big public dataset and files made from it,
+# but keep the small training file the project needs
+data/*
+!data/campus_logins_small.csv
+
+# ---------- Editors and operating system ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
