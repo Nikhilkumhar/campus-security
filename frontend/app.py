@@ -13,11 +13,10 @@ st.set_page_config(page_title="Campus Security", page_icon="🛡️", layout="wi
 def api_login(username, password):
     try:
         r = requests.post(f"{API}/login/",
-                          json={"username": username, "password": password}, timeout=10)
+                          json={"username": username, "password": password}, timeout=90)
         return r.status_code, r.json()
-    except requests.exceptions.ConnectionError:
-        return 0, {"error": "Cannot reach the Django server. Is it running?"}
-
+    except requests.exceptions.RequestException:
+        return 0, {"error": "Cannot reach the server. It may be waking up. Wait a minute and try again."}
 
 def api_get(path):
     headers = {"Authorization": f"Token {st.session_state['token']}"}
