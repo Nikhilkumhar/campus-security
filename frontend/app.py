@@ -1,8 +1,9 @@
+import os 
 import requests
 import pandas as pd
 import streamlit as st
 
-API = "http://127.0.0.1:8000/api"
+API = os.environ.get("API_URL", "http://127.0.0.1:8000/api")
 
 st.set_page_config(page_title="Campus Security", page_icon="🛡️", layout="wide")
 
